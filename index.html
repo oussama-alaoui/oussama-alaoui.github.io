@@ -213,6 +213,11 @@
 /* ================= DATA — add freelance projects here ================= */
 const GH = "https://github.com/oussama-alaoui/";
 const PROJECTS = [
+  {name:"Ariya — eSIM Travel & Giftcards", icon:"🌍", color:"#0b2a4a",
+   en:"The production app I build at Ariya-Mobile (Belgium): travel eSIMs for 165+ destinations and digital gift cards — live on the App Store (4.8★) and Google Play, with a B2B version and the ariya-mobile.eu website. React Native apps + NestJS APIs: eSIM provisioning, payments, push notifications, real-time data tracking.",
+   fr:"L'application de production que je construis chez Ariya-Mobile (Belgique) : eSIMs de voyage pour 165+ destinations et cartes cadeaux digitales — en ligne sur l'App Store (4,8★) et Google Play, avec une version B2B et le site ariya-mobile.eu. Applis React Native + APIs NestJS : provisioning eSIM, paiements, notifications push, suivi de data en temps réel.",
+   tags:["React Native","NestJS","eSIM","Production"], repo:null,
+   web:"https://ariya-mobile.eu/", play:"https://play.google.com/store/apps/details?id=com.zict.ariya", ios:"https://apps.apple.com/be/app/ariya-esim-travel-giftcards/id1524782639"},
   {name:"Bundle Builder", icon:"🧩", color:"#3b2f0b", en:"A modern TypeScript web app built with React 19, Vite and Tailwind CSS — my cleanest, best-documented project, with tests and linting set up.", fr:"Application web TypeScript moderne avec React 19, Vite et Tailwind CSS — mon projet le plus propre et le mieux documenté, avec tests et linting.", tags:["TypeScript","React","Vite","Tailwind"], repo:"bundle-builder"},
   {name:"Store App", icon:"🛍️", color:"#12202b", en:"A React Native marketplace / e-commerce app with Firebase & Firestore, built and distributed with Expo EAS.", fr:"Application marketplace / e-commerce en React Native avec Firebase & Firestore, construite et distribuée avec Expo EAS.", tags:["React Native","Expo","Firebase","EAS"], repo:"store-app"},
   {name:"FlickPix — Movies App", icon:"🎬", color:"#2b1215", en:"A movie discovery app built with Expo, React Navigation and Axios, powered by its own Node.js backend.", fr:"Application de découverte de films avec Expo, React Navigation et Axios, alimentée par son propre backend Node.js.", tags:["React Native","Expo","Axios"], repo:"movies_app"},
@@ -227,8 +232,8 @@ const FREELANCE = [
 ];
 const JOBS = [
   {role_en:"Full Stack Engineer", role_fr:"Ingénieur Full-Stack", company:"Ariya-Mobile", when:"2025 — Present",
-   en:"Building React Native mobile apps for Android & iOS, end to end. I design and maintain REST APIs with NestJS, TypeScript and PostgreSQL, and integrate third-party services — eSIM, payments and push notifications. Day to day: shipping new features, fixing bugs and optimising performance in an Agile team. Stack: NestJS · PostgreSQL · React.js · React Native · Docker.",
-   fr:"Développement d'applications mobiles React Native pour Android et iOS, de bout en bout. Conception et maintenance d'APIs REST avec NestJS, TypeScript et PostgreSQL, et intégration de services tiers : eSIM, paiements et notifications push. Au quotidien : livraison de nouvelles fonctionnalités, correction de bugs et optimisation des performances en environnement Agile. Stack : NestJS · PostgreSQL · React.js · React Native · Docker."},
+   en:"Full-stack engineer on Ariya — a Belgian eSIM & gift-cards platform live on the App Store (4.8★) and Google Play: travel eSIM data plans for 165+ destinations, digital gift cards, call bundles and worldwide top-ups, plus the ariya-mobile.eu website and a B2B version. I build the React Native apps (iOS & Android) and the NestJS / TypeScript / PostgreSQL APIs behind them — eSIM provisioning, payments, push notifications — shipping features in an Agile team. Beyond the main product, we shipped 4+ internal projects for small companies, including a call-center platform handling 100,000+ calls a day across multiple centers: we provide the numbers, and admins manage everything — live call monitoring, per-agent reports, call recording, and an AI agent.",
+   fr:"Ingénieur full-stack sur Ariya — une plateforme belge d'eSIM & cartes cadeaux en ligne sur l'App Store (4,8★) et Google Play : forfaits data eSIM pour 165+ destinations, cartes cadeaux digitales, bundles d'appels et recharges mondiales, plus le site ariya-mobile.eu et une version B2B. Je construis les applications React Native (iOS & Android) et les APIs NestJS / TypeScript / PostgreSQL derrière — provisioning eSIM, paiements, notifications push — en livrant des fonctionnalités en équipe Agile. Au-delà du produit principal, nous avons livré plus de 4 projets internes pour de petites entreprises, dont une plateforme de centre d'appels gérant plus de 100 000 appels par jour sur plusieurs centres : nous fournissons les numéros, et les admins gèrent tout — supervision des appels en direct, rapports par agent, enregistrement des appels, et un agent IA."},
   {role_en:"Full-stack Developer", role_fr:"Développeur Full-Stack", company:"Charradi-Service", when:"2024 — 2025",
    en:"Built web and mobile applications with React, React Native and Next.js for the company's clients and products. Designed REST APIs and backend services with NestJS and PostgreSQL, and automated business tasks with Python scripts. Continuous work on performance optimisation, bug fixing and new feature delivery. Stack: Python · NestJS · PostgreSQL · React.js · React Native · Docker.",
    fr:"Développement d'applications web et mobiles avec React, React Native et Next.js. Conception d'APIs REST et de services backend avec NestJS et PostgreSQL, et automatisation de tâches métier à l'aide de Python. Travail continu sur l'optimisation des performances, la correction de bugs et la livraison de nouvelles fonctionnalités. Stack : Python · NestJS · PostgreSQL · React.js · React Native · Docker."},
@@ -252,7 +257,7 @@ const SKILLGROUPS = [
 ];
 const WINS = [
   {id:"about", icon:"👤", bg:"linear-gradient(145deg,#d4af37,#8a6d1f)", title:{en:"About Me — welcome.txt", fr:"À propos — bienvenue.txt"}, label:{en:"About Me", fr:"À propos"}, pos:{x:180,y:92}, w:600},
-  {id:"projects", icon:"🧩", bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"Projects — 8 apps & tools", fr:"Projets — 8 applis & outils"}, label:{en:"Projects", fr:"Projets"}, pos:{x:56,y:60}, w:730},
+  {id:"projects", icon:"🧩", bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"Projects — 9 apps & tools", fr:"Projets — 9 applis & outils"}, label:{en:"Projects", fr:"Projets"}, pos:{x:56,y:60}, w:730},
   {id:"freelance", icon:"💬", bg:"linear-gradient(145deg,#3ddc5f,#1d9e3f)", title:{en:"Freelance — Messages", fr:"Freelance — Messages"}, label:{en:"Freelance", fr:"Freelance"}, pos:{x:400,y:56}, w:440},
   {id:"skills", icon:"⚙️", bg:"linear-gradient(145deg,#5a5a63,#2c2c31)", title:{en:"Skills — System Settings", fr:"Compétences — Réglages système"}, label:{en:"Skills", fr:"Compétences"}, pos:{x:300,y:118}, w:520},
   {id:"jobs", icon:"📅", bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Experience — Career Log", fr:"Expérience — Journal de carrière"}, label:{en:"Experience", fr:"Expérience"}, pos:{x:230,y:78}, w:610},
@@ -411,7 +416,10 @@ function renderBodies(){
     <p>${lang==='fr'?p.fr:p.en}</p>
     <div style="margin:11px 0">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join("")}</div>
     ${p.repo?`<a class="bigbtn ghostb" href="${GH}${p.repo}" target="_blank" rel="noopener">${TXT.open_github[lang]}</a>`:""}
-    ${p.demo?`<a class="bigbtn" href="${p.demo}" target="_blank" rel="noopener">${TXT.try_demo[lang]}</a>`:""}`;
+    ${p.demo?`<a class="bigbtn" href="${p.demo}" target="_blank" rel="noopener">${TXT.try_demo[lang]}</a>`:""}
+    ${p.web?`<a class="bigbtn" href="${p.web}" target="_blank" rel="noopener">🌐 ${lang==='fr'?'Site web':'Website'} ↗</a>`:""}
+    ${p.play?`<a class="bigbtn ghostb" href="${p.play}" target="_blank" rel="noopener">▶ Google Play ↗</a>`:""}
+    ${p.ios?`<a class="bigbtn ghostb" href="${p.ios}" target="_blank" rel="noopener"> App Store ↗</a>`:""}`;
   /* freelance */
   $("#body-freelance").innerHTML = `<div id="chatFlow"></div>
     <p style="color:var(--muted);font-size:12.5px;margin-top:12px">${TXT.chat_note[lang]}</p>`;
