@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>OussamaOS — Portfolio of Oussama Alaoui Chrifi</title>
 <meta name="description" content="OussamaOS: the portfolio of Oussama Alaoui Chrifi, Full-Stack & Mobile Developer in Meknès, Morocco, presented as a desktop operating system. Open the windows to browse projects, experience and freelance work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='900' fill='%23d4af37' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oussama-alaoui.github.io/">
+<meta property="og:title" content="Oussama Alaoui Chrifi — Full-Stack & Mobile Developer">
+<meta property="og:description" content="My portfolio is an operating system. Boot it, open the windows, browse my projects — React Native · NestJS · TypeScript. Meknès, Morocco.">
+<meta property="og:image" content="https://github.com/oussama-alaoui.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OussamaOS — Portfolio of Oussama Alaoui Chrifi">
+<meta name="twitter:description" content="Full-Stack & Mobile Developer. Boot my portfolio like an OS: projects, experience, freelance — in draggable windows.">
+<meta name="twitter:image" content="https://github.com/oussama-alaoui.png">
 <style>
   :root{--gold:#d4af37;--gold2:#e8c55a;--ink:#0a0a0c;--panel:#141417;--line:#2a2a30;--muted:#a8a29e;--text:#f5f5f4}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -38,7 +48,7 @@
   #menubar .right{margin-left:auto;display:flex;align-items:center;gap:14px;color:#c9c9cf}
   #langBtn{background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:13px;padding:2px 11px;font-weight:700;cursor:pointer;font-size:12.5px}
   /* desktop icons */
-  #icons{position:absolute;top:56px;left:16px;display:grid;grid-template-columns:repeat(1,92px);gap:8px;z-index:5}
+  #icons{position:absolute;top:56px;left:16px;display:grid;grid-template-columns:repeat(2,92px);gap:8px;z-index:5}
   .dicon{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;border-radius:12px;cursor:pointer;background:none;border:1px solid transparent;color:#fff;width:92px}
   .dicon:hover,.dicon:focus{background:rgba(212,175,55,.10);border-color:rgba(212,175,55,.35)}
   .dicon .ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
@@ -98,6 +108,57 @@
   .tbtn.running{box-shadow:inset 0 -3px 0 var(--gold)}
   .tbtn .sep{width:1px}
   #deskHint{position:absolute;right:18px;bottom:16px;color:rgba(255,255,255,.5);font-size:12.5px;z-index:4;text-align:right;max-width:250px}
+  /* availability dot */
+  .avail{display:flex;align-items:center;gap:7px;color:#c9c9cf;font-size:12.5px}
+  .pulse-dot{width:9px;height:9px;border-radius:50%;background:#28c840;box-shadow:0 0 0 0 rgba(40,200,64,.6);animation:pd 2s infinite}
+  @keyframes pd{0%{box-shadow:0 0 0 0 rgba(40,200,64,.55)}70%{box-shadow:0 0 0 8px rgba(40,200,64,0)}100%{box-shadow:0 0 0 0 rgba(40,200,64,0)}}
+  /* themes */
+  #desktop[data-theme="midnight"]{--gold:#4da3ff;--gold2:#8fc3ff;background:radial-gradient(900px 550px at 78% -10%,rgba(77,163,255,.20),transparent 60%),radial-gradient(700px 500px at 8% 108%,rgba(77,163,255,.12),transparent 55%),linear-gradient(rgba(77,163,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(77,163,255,.05) 1px,transparent 1px),#060a12;background-size:auto,auto,44px 44px,44px 44px,auto}
+  #desktop[data-theme="light"]{--gold:#a8842a;--gold2:#8a6d1f;background:radial-gradient(900px 550px at 78% -10%,rgba(212,175,55,.25),transparent 60%),linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px),#e9e7e2;background-size:auto,44px 44px,44px 44px,auto}
+  #desktop[data-theme="light"] .window{background:rgba(255,255,255,.98);color:#17171b;border-color:#cfcfd4}
+  #desktop[data-theme="light"] .win-head{background:linear-gradient(#f0f0f2,#e2e2e6)}
+  #desktop[data-theme="light"] .win-head .ttl{color:#17171b}
+  #desktop[data-theme="light"] .projdetail p,#desktop[data-theme="light"] .jobrow span,#desktop[data-theme="light"] .svccard p{color:#44444a}
+  #desktop[data-theme="light"] .setgroup,#desktop[data-theme="light"] .svccard,#desktop[data-theme="light"] .stat{background:#f1f1f3;border-color:#ddd}
+  #desktop[data-theme="light"] .bubble.in{background:#e6e6ea;color:#17171b}
+  #desktop[data-theme="light"] .projitem{color:#17171b}
+  #desktop[data-theme="light"] .dicon{color:#17171b}
+  #desktop[data-theme="light"] .dicon span{text-shadow:none}
+  #desktop[data-theme="light"] #deskHint{color:rgba(0,0,0,.5)}
+  #desktop[data-theme="light"] #menubar{background:rgba(255,255,255,.85);color:#17171b}
+  #desktop[data-theme="light"] #menubar .mitem,#desktop[data-theme="light"] #menubar .right{color:#333}
+  #desktop[data-theme="light"] #taskbar{background:rgba(255,255,255,.88)}
+  #desktop[data-theme="light"] .tbtn{color:#333}
+  /* terminal */
+  .term{background:#0a0f0a!important}
+  .termout{font-family:'Consolas','SF Mono',monospace;font-size:13.5px;line-height:1.65;color:#c9e7c9;white-space:pre-wrap;word-break:break-word;min-height:300px}
+  .termout .tp{color:var(--gold2)}
+  .termin{display:flex;gap:8px;align-items:center;margin-top:8px;font-family:'Consolas',monospace}
+  .termin span{color:var(--gold2);font-size:13.5px;white-space:nowrap}
+  .termin input{flex:1;background:none;border:none;outline:none;color:#e8f5e8;font-family:inherit;font-size:13.5px}
+  /* game */
+  .gamewrap{text-align:center}
+  #snakeCanvas{background:#0d0d10;border:1px solid var(--line);border-radius:10px;max-width:100%}
+  .gamebtns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .gbtn{background:#1d1d22;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 15px;cursor:pointer;font-size:15px}
+  .gbtn:hover{border-color:var(--gold);color:var(--gold2)}
+  /* project visuals */
+  .visual{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:13px;background:#0d0d10}
+  .visual iframe{width:100%;height:250px;border:none;display:block}
+  .mockphone{width:150px;margin:14px auto;padding:8px;border:2px solid #333;border-radius:24px;background:#000}
+  .mockphone .scr{border-radius:17px;overflow:hidden;padding:10px;min-height:210px}
+  .mockbar{height:9px;border-radius:5px;margin-bottom:8px;opacity:.85}
+  .mockrow{display:flex;gap:7px;margin-bottom:8px}.mockthumb{width:30px;height:30px;border-radius:8px;flex:none}.mocklines{flex:1}
+  .mockcode{padding:14px 16px;font-family:'Consolas',monospace;font-size:12.5px;line-height:1.8;color:#9fb4c9;min-height:150px}
+  .mockcode .k{color:#ff7b72}.mockcode .s{color:#a5d6a7}.mockcode .f{color:#e8c55a}
+  /* cv */
+  .cvdoc{background:#fff;color:#17171b;border-radius:10px;padding:26px 28px;font-size:13.5px;line-height:1.55}
+  .cvdoc h2{font-size:23px}.cvdoc h3{color:#8a6d1f;border-bottom:2px solid #d4af37;padding-bottom:3px;margin:16px 0 8px;font-size:15px;letter-spacing:.5px}
+  .cvdoc .cvr{display:flex;justify-content:space-between;}.cvdoc .cvr b{font-size:14px}
+  .cvdoc .cwd{color:#666;font-size:12.5px;white-space:nowrap}
+  .cvdoc p,.cvdoc li{color:#333}.cvdoc ul{margin-left:17px}
+  #cvPrint{display:none}
+  @media print{ body>*{display:none!important} #cvPrint{display:block!important;color:#000} #cvPrint .cvdoc{padding:0} }
   @media(max-width:680px){
     .window{left:6px!important;top:46px!important;width:calc(100vw - 12px)!important;max-height:calc(100dvh - 118px)}
     .win-head{cursor:default}
@@ -133,7 +194,9 @@
     <button class="mitem hideS" data-open="projects" data-i18n="m_projects">Projects</button>
     <button class="mitem hideS" data-open="contact" data-i18n="m_hire">Hire Me</button>
     <span class="right">
+      <span class="avail hideS"><i class="pulse-dot"></i><span data-i18n="avail">Available for work</span></span>
       <span class="hideS" style="color:#8a8a92">Meknès, Morocco</span>
+      <button class="mitem" id="rebootBtn" title="Replay the boot animation">↻ <span data-i18n="m_reboot">Reboot</span></button>
       <button id="langBtn">FR</button>
       <span id="clock">--:--</span>
     </span>
@@ -144,6 +207,7 @@
   <div id="windows"></div>
   <div id="taskbar"></div>
 </div>
+<div id="cvPrint"></div>
 
 <script>
 /* ================= DATA — add freelance projects here ================= */
@@ -184,7 +248,11 @@ const WINS = [
   {id:"freelance", icon:"💬", bg:"linear-gradient(145deg,#3ddc5f,#1d9e3f)", title:{en:"Freelance — Messages", fr:"Freelance — Messages"}, label:{en:"Freelance", fr:"Freelance"}, pos:{x:400,y:56}, w:440},
   {id:"skills", icon:"⚙️", bg:"linear-gradient(145deg,#5a5a63,#2c2c31)", title:{en:"Skills — System Settings", fr:"Compétences — Réglages système"}, label:{en:"Skills", fr:"Compétences"}, pos:{x:300,y:118}, w:520},
   {id:"jobs", icon:"📅", bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Experience — Career Log", fr:"Expérience — Journal de carrière"}, label:{en:"Experience", fr:"Expérience"}, pos:{x:230,y:78}, w:610},
-  {id:"contact", icon:"💼", bg:"linear-gradient(145deg,#0a66c2,#084e96)", title:{en:"Hire Me — Services & Contact", fr:"Embauchez-moi — Services & Contact"}, label:{en:"Hire Me", fr:"Embauchez-moi"}, pos:{x:290,y:104}, w:550}
+  {id:"contact", icon:"💼", bg:"linear-gradient(145deg,#0a66c2,#084e96)", title:{en:"Hire Me — Services & Contact", fr:"Embauchez-moi — Services & Contact"}, label:{en:"Hire Me", fr:"Embauchez-moi"}, pos:{x:290,y:104}, w:550},
+  {id:"cv", icon:"📄", bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Resume — CV.pdf", fr:"CV — CV.pdf"}, label:{en:"My CV", fr:"Mon CV"}, pos:{x:150,y:70}, w:640},
+  {id:"terminal", icon:"⌨️", bg:"linear-gradient(145deg,#1d2b1a,#0c120a)", title:{en:"Terminal — oussama@os", fr:"Terminal — oussama@os"}, label:{en:"Terminal", fr:"Terminal"}, pos:{x:330,y:130}, w:560},
+  {id:"settings", icon:"🎨", bg:"linear-gradient(145deg,#7b2ff7,#4a12a8)", title:{en:"Settings — Themes", fr:"Réglages — Thèmes"}, label:{en:"Themes", fr:"Thèmes"}, pos:{x:420,y:150}, w:430},
+  {id:"game", icon:"🐍", bg:"linear-gradient(145deg,#3ddc5f,#157347)", title:{en:"Games — Snake", fr:"Jeux — Snake"}, label:{en:"Snake Game", fr:"Jeu Snake"}, pos:{x:460,y:90}, w:400}
 ];
 const TXT = {
   about_bio:{en:"I build and publish iOS & Android apps with React Native, and solid backends with NestJS, PostgreSQL & TypeScript. Software engineering at 1337 Coding School (42 Network). Open to freelance projects and remote roles — all Morocco & international.", fr:"Je construis et publie des applications iOS & Android avec React Native, et des backends solides avec NestJS, PostgreSQL & TypeScript. Ingénierie logicielle à l'école 1337 (réseau 42). Ouvert aux projets freelance et aux postes remote — Maroc & international."},
@@ -211,8 +279,18 @@ const CHAT = {en:[
     ["in","Tu peux aussi construire mon idée d'application ?"],
     ["out","C'est exactement mon travail en freelance. Parlez-moi de votre projet — le premier appel est gratuit 👇","Ouvrez la fenêtre « Embauchez-moi »"]
 ]};
-const I18N = { fr:{ m_about:"À propos", m_projects:"Projets", m_hire:"Embauchez-moi",
+const I18N = { fr:{ m_about:"À propos", m_projects:"Projets", m_hire:"Embauchez-moi", avail:"Disponible pour travailler", m_reboot:"Redémarrer",
   hint:"Cliquez sur une icône pour ouvrir une fenêtre. Déplacez les fenêtres par leur barre du haut, fermez-les avec le point rouge — comme un vrai bureau." } };
+const TXT2 = {
+  dl_cv:{en:"⬇ Download CV (PDF)", fr:"⬇ Télécharger le CV (PDF)"},
+  theme_h:{en:"Desktop theme", fr:"Thème du bureau"},
+  theme_note:{en:"Your choice is saved on this device.", fr:"Votre choix est enregistré sur cet appareil."},
+  themes:{en:["Gold (default)","Midnight Blue","Light"], fr:["Or (par défaut)","Bleu nuit","Clair"]},
+  game_h:{en:"🐍 Snake — eat the gold, don't bite yourself!", fr:"🐍 Snake — mange l'or, ne te mords pas !"},
+  score:{en:"Score", fr:"Score"}, start:{en:"▶ Start", fr:"▶ Jouer"}, pause:{en:"⏸ Pause", fr:"⏸ Pause"},
+  game_keys:{en:"Arrow keys / WASD / buttons below", fr:"Flèches / WASD / boutons ci-dessous"},
+  term_welcome:{en:"Welcome to OussamaOS terminal. Type 'help' to see commands.", fr:"Bienvenue dans le terminal OussamaOS. Tapez 'help' pour voir les commandes."}
+};
 let lang = "en", zTop = 10, chatPlayed = false, selProj = 0;
 const $ = s=>document.querySelector(s);
 
@@ -270,15 +348,19 @@ function openWin(id){
   win.classList.add("open"); win.style.display="flex"; win.dataset.state="open";
   focusWin(id); renderTaskbar();
   if(id==="freelance") playChat();
+  if(id==="terminal") setTimeout(()=>document.getElementById("termIn")?.focus(), 120);
+  if(id==="game") drawSnakeIdle();
 }
 function closeWin(id){
   const win = document.getElementById("win-"+id);
   win.classList.remove("open"); win.style.display="none"; delete win.dataset.state;
+  if(id==="game") stopSnake();
   renderTaskbar();
 }
 function minWin(id){
   const win = document.getElementById("win-"+id);
   win.style.display="none"; win.dataset.state="min"; renderTaskbar();
+  if(id==="game") stopSnake();
 }
 function restoreWin(id){
   const win = document.getElementById("win-"+id);
@@ -317,6 +399,7 @@ function renderBodies(){
   document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ selProj=+b.dataset.p; renderBodies(); });
   const p = PROJECTS[selProj];
   $("#projDetail").innerHTML = `<h3>${p.icon} ${p.name}</h3>
+    ${visualHTML(p)}
     <p>${lang==='fr'?p.fr:p.en}</p>
     <div style="margin:11px 0">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join("")}</div>
     ${p.repo?`<a class="bigbtn ghostb" href="${GH}${p.repo}" target="_blank" rel="noopener">${TXT.open_github[lang]}</a>`:""}
@@ -335,6 +418,73 @@ function renderBodies(){
     `<h4 style="margin:14px 0 8px">${TXT.contact_h[lang]}</h4>
      <a class="bigbtn" href="https://www.linkedin.com/in/oussama-alaoui-chrifi/" target="_blank" rel="noopener">${TXT.li_btn[lang]}</a>
      <a class="bigbtn ghostb" href="https://github.com/oussama-alaoui" target="_blank" rel="noopener">${TXT.gh_btn[lang]}</a>`;
+  /* cv */
+  $("#body-cv").innerHTML = `<button class="bigbtn" onclick="window.print()">${TXT2.dl_cv[lang]}</button>` + cvHTML();
+  $("#cvPrint").innerHTML = cvHTML();
+  /* terminal */
+  $("#body-terminal").classList.add("term");
+  $("#body-terminal").innerHTML = `<div class="termout" id="termOut"><span class="tp">${TXT2.term_welcome[lang]}</span></div>
+    <form class="termin" id="termForm"><span>oussama@os:~$</span><input id="termIn" autocomplete="off" spellcheck="false" placeholder="help"></form>`;
+  bindTerminal();
+  /* settings / themes */
+  const cur = localStorage.getItem("oussamaos-theme") || "gold";
+  $("#body-settings").innerHTML = `<h4 style="margin-bottom:6px">${TXT2.theme_h[lang]}</h4>
+    ${["gold","midnight","light"].map((t,i)=>`<button class="bigbtn ${cur===t?'':'ghostb'}" data-theme-set="${t}">${["🟡","🔵","⚪"][i]} ${TXT2.themes[lang][i]}</button>`).join("")}
+    <p style="color:var(--muted);font-size:12.5px;margin-top:8px">${TXT2.theme_note[lang]}</p>`;
+  document.querySelectorAll("[data-theme-set]").forEach(b=>b.onclick=()=>{ applyTheme(b.dataset.themeSet); renderBodies(); });
+  /* game */
+  $("#body-game").innerHTML = `<div class="gamewrap">
+    <h4 style="margin-bottom:4px">${TXT2.game_h[lang]}</h4>
+    <p style="color:var(--muted);font-size:13px">${TXT2.score[lang]}: <b id="snakeScore" style="color:var(--gold2)">0</b> · ${TXT2.game_keys[lang]}</p>
+    <canvas id="snakeCanvas" width="300" height="300"></canvas>
+    <div class="gamebtns">
+      <button class="gbtn" id="snakeStart">${TXT2.start[lang]}</button>
+      <button class="gbtn" id="snakePause">${TXT2.pause[lang]}</button>
+    </div>
+    <div class="gamebtns">
+      <button class="gbtn" data-dir="up">⬆</button>
+    </div>
+    <div class="gamebtns">
+      <button class="gbtn" data-dir="left">⬅</button><button class="gbtn" data-dir="down">⬇</button><button class="gbtn" data-dir="right">➡</button>
+    </div></div>`;
+  bindSnake();
+}
+/* ================= PROJECT VISUALS ================= */
+const VISUAL_CODE = {
+  "bundle-builder": `<span class="k">import</span> { BundleBuilder } <span class="k">from</span> <span class="s">'./features/bundle'</span>;\n<span class="k">const</span> app = <span class="f">createApp</span>({\n  stack: [<span class="s">'React 19'</span>, <span class="s">'TypeScript'</span>, <span class="s">'Vite'</span>],\n  tests: <span class="s">'passing ✓'</span>\n});`,
+  "movies_backend": `<span class="f">app.get</span>(<span class="s">'/api/movies'</span>, <span class="k">async</span> (req, res) =&gt; {\n  <span class="k">const</span> movies = <span class="k">await</span> db.movies.<span class="f">findMany</span>();\n  res.<span class="f">json</span>(movies); <span style="color:#5b6b7c">// → FlickPix app</span>\n});`,
+  "minishell": `<span style="color:#7ee787">$</span> ./minishell\n<span style="color:#e8c55a">oussama@1337:~$</span> echo hello | wc -c\n6\n<span style="color:#e8c55a">oussama@1337:~$</span> exit ✓`,
+  "inception": `<span class="k">services:</span>\n  nginx:     <span class="s">ports: 443 ✓</span>\n  wordpress: <span class="s">depends_on: mariadb</span>\n  mariadb:   <span class="s">volume: db_data ✓</span>`
+};
+function visualHTML(p){
+  if(p.repo==="mapmagnet" && p.demo)
+    return `<div class="visual"><iframe src="${p.demo}" title="MapMagnet live demo" loading="lazy"></iframe></div>`;
+  if(VISUAL_CODE[p.repo])
+    return `<div class="visual"><div class="mockcode">${VISUAL_CODE[p.repo]}</div></div>`;
+  const rows = [0,1,2].map(i=>`<div class="mockrow"><div class="mockthumb" style="background:${i%2?'#2c2c31':'#d4af37'}"></div><div class="mocklines"><div class="mockbar" style="background:#3a3a42;width:${85-i*15}%"></div><div class="mockbar" style="background:#26262c;width:${60-i*8}%"></div></div></div>`).join("");
+  return `<div class="visual"><div class="mockphone"><div class="scr" style="background:${p.color}"><div class="mockbar" style="background:#d4af37;width:55%"></div>${rows}</div></div></div>`;
+}
+/* ================= CV ================= */
+function cvHTML(){
+  const fr = lang==='fr';
+  const role = (en,frt)=> fr?frt:en;
+  return `<div class="cvdoc">
+    <h2>Oussama Alaoui Chrifi</h2>
+    <p><b>${role("Full-Stack & Mobile Developer","Développeur Full-Stack & Mobile")}</b> · Meknès, Maroc<br>
+    github.com/oussama-alaoui · linkedin.com/in/oussama-alaoui-chrifi · oussama-alaoui.github.io</p>
+    <h3>${role("EXPERIENCE","EXPÉRIENCE")}</h3>
+    ${JOBS.map(j=>`<div class="cvr"><b>${role(j.role_en,j.role_fr)} — ${j.company}</b><span class="cwd">${j.when}</span></div><p>${role(j.en,j.fr)}</p>`).join("")}
+    <h3>${role("SKILLS","COMPÉTENCES")}</h3>
+    <p><b>Mobile:</b> React Native, Expo (EAS Build/Submit, OTA), App Store & Google Play<br>
+    <b>Frontend:</b> React.js, Next.js, TypeScript, JavaScript<br>
+    <b>Backend:</b> NestJS, Node.js, PostgreSQL, Prisma, REST APIs<br>
+    <b>${role("Tools","Outils")}:</b> Docker, Git, C, C++</p>
+    <h3>${role("EDUCATION","FORMATION")}</h3>
+    <div class="cvr"><b>1337 Coding School (UM6P · 42 Network) — ${role("Software Engineering","Ingénierie logicielle")}</b><span class="cwd">2021 — </span></div>
+    <div class="cvr"><b>Udacity — Front-End Development</b><span class="cwd">2020</span></div>
+    <h3>${role("LANGUAGES","LANGUES")}</h3>
+    <p>${role("Arabic · English (B1) · German (A2) · French","Arabe · Français · Anglais (B1) · Allemand (A2)")}</p>
+  </div>`;
 }
 let chatTimer = [];
 function playChat(){
@@ -360,6 +510,114 @@ function playChat(){
   }
   next();
 }
+
+/* ================= THEMES ================= */
+function applyTheme(t){
+  document.getElementById("desktop").dataset.theme = t;
+  localStorage.setItem("oussamaos-theme", t);
+}
+/* ================= TERMINAL ================= */
+function bindTerminal(){
+  const form = document.getElementById("termForm");
+  if(!form) return;
+  form.onsubmit = e=>{
+    e.preventDefault();
+    const input = document.getElementById("termIn");
+    const cmd = input.value.trim(); input.value = "";
+    const out = document.getElementById("termOut");
+    out.innerHTML += `\n<span class="tp">oussama@os:~$</span> ${cmd.replace(/</g,"&lt;")}`;
+    out.innerHTML += "\n" + runCommand(cmd.toLowerCase());
+    const body = document.getElementById("body-terminal"); body.scrollTop = body.scrollHeight;
+  };
+}
+function runCommand(c){
+  const fr = lang==='fr';
+  if(c==="help") return fr ? "Commandes : whoami · skills · projects · experience · contact · hire · open <fenêtre> · clear · date" : "Commands: whoami · skills · projects · experience · contact · hire · open <window> · clear · date";
+  if(c==="whoami") return fr ? "Oussama Alaoui Chrifi — Développeur Full-Stack & Mobile, Meknès 🇲🇦. Je publie des applis iOS & Android." : "Oussama Alaoui Chrifi — Full-Stack & Mobile Developer, Meknès 🇲🇦. I ship iOS & Android apps.";
+  if(c==="skills") return "React Native · Expo · React/Next.js · NestJS · TypeScript · PostgreSQL · Prisma · Docker · C/C++";
+  if(c==="projects") return PROJECTS.map(p=>"• "+p.name).join("\n") + (fr ? "\n→ tapez 'open projects' pour les voir" : "\n→ type 'open projects' to browse them");
+  if(c==="experience") return JOBS.map(j=>`• ${(fr?j.role_fr:j.role_en)} — ${j.company} (${j.when})`).join("\n");
+  if(c==="contact" || c==="hire"){ setTimeout(()=>openWin("contact"), 350); return fr ? "Ouverture de la fenêtre Embauchez-moi…" : "Opening the Hire Me window…"; }
+  if(c==="clear"){ setTimeout(()=>{ document.getElementById("termOut").innerHTML=""; }, 50); return ""; }
+  if(c==="date") return new Date().toString();
+  if(c==="sudo") return fr ? "Bien essayé 😄 Oussama est le seul admin ici." : "Nice try 😄 Oussama is the only admin here.";
+  if(c.startsWith("open ")){
+    const id = c.slice(5).trim();
+    const w = WINS.find(x=>x.id===id || x.label.en.toLowerCase()===id || x.label.fr.toLowerCase()===id);
+    if(w){ setTimeout(()=>openWin(w.id), 300); return (fr?"Ouverture de ":"Opening ") + w.label[lang] + "…"; }
+    return fr ? "Fenêtre inconnue. Essayez : projects, skills, jobs (experience), cv, game…" : "Unknown window. Try: projects, skills, jobs, cv, game…";
+  }
+  if(c==="") return "";
+  return (fr ? "Commande inconnue : " : "Unknown command: ") + c + (fr ? " — tapez 'help'" : " — type 'help'");
+}
+/* ================= SNAKE ================= */
+let snakeTimer = null, snake = null;
+function bindSnake(){
+  const start = document.getElementById("snakeStart"), pause = document.getElementById("snakePause");
+  if(start) start.onclick = startSnake;
+  if(pause) pause.onclick = ()=>{ if(snakeTimer){ clearInterval(snakeTimer); snakeTimer=null; } };
+  document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>setDir(b.dataset.dir));
+  drawSnakeIdle();
+}
+function setDir(d){
+  if(!snake) return;
+  const dirs = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+  const [x,y] = dirs[d];
+  if(snake.dir[0] === -x && snake.dir[1] === -y) return;
+  snake.nextDir = [x,y];
+}
+function drawSnakeIdle(){
+  const cv = document.getElementById("snakeCanvas"); if(!cv) return;
+  const x = cv.getContext("2d");
+  x.fillStyle = "#0d0d10"; x.fillRect(0,0,300,300);
+  x.fillStyle = "#d4af37"; x.font = "700 20px Arial"; x.textAlign = "center";
+  x.fillText("🐍 SNAKE", 150, 145);
+  x.fillStyle = "#8a8a92"; x.font = "13px Arial";
+  x.fillText(lang==='fr' ? "Appuyez sur Jouer" : "Press Start", 150, 172);
+}
+function startSnake(){
+  const cv = document.getElementById("snakeCanvas"); if(!cv) return;
+  snake = { body:[[10,10],[9,10],[8,10]], dir:[1,0], nextDir:[1,0], food:null, score:0 };
+  placeFood();
+  if(snakeTimer) clearInterval(snakeTimer);
+  snakeTimer = setInterval(stepSnake, 125);
+}
+function placeFood(){
+  while(true){
+    const f = [Math.floor(Math.random()*20), Math.floor(Math.random()*20)];
+    if(!snake.body.some(([x,y])=>x===f[0]&&y===f[1])){ snake.food = f; return; }
+  }
+}
+function stepSnake(){
+  const cv = document.getElementById("snakeCanvas"); if(!cv){ stopSnake(); return; }
+  snake.dir = snake.nextDir;
+  const head = [snake.body[0][0]+snake.dir[0], snake.body[0][1]+snake.dir[1]];
+  if(head[0]<0||head[1]<0||head[0]>=20||head[1]>=20||snake.body.some(([x,y])=>x===head[0]&&y===head[1])){
+    stopSnake();
+    const x = cv.getContext("2d");
+    x.fillStyle = "rgba(0,0,0,.72)"; x.fillRect(0,0,300,300);
+    x.fillStyle = "#e8c55a"; x.font = "800 22px Arial"; x.textAlign = "center";
+    x.fillText("GAME OVER", 150, 140);
+    x.fillStyle = "#fff"; x.font = "15px Arial";
+    x.fillText((lang==='fr'?"Score : ":"Score: ") + snake.score, 150, 170);
+    snake = null; return;
+  }
+  snake.body.unshift(head);
+  if(head[0]===snake.food[0] && head[1]===snake.food[1]){ snake.score++; placeFood(); const s=document.getElementById("snakeScore"); if(s) s.textContent = snake.score; }
+  else snake.body.pop();
+  const x = cv.getContext("2d");
+  x.fillStyle = "#0d0d10"; x.fillRect(0,0,300,300);
+  x.fillStyle = "#e02b20"; x.beginPath(); x.arc(snake.food[0]*15+7.5, snake.food[1]*15+7.5, 6, 0, 7); x.fill();
+  snake.body.forEach(([bx,by],i)=>{ x.fillStyle = i===0 ? "#e8c55a" : "#b8912a"; x.fillRect(bx*15+1, by*15+1, 13, 13); });
+}
+function stopSnake(){ if(snakeTimer){ clearInterval(snakeTimer); snakeTimer = null; } }
+document.addEventListener("keydown", e=>{
+  const gw = document.getElementById("win-game");
+  if(!gw || gw.dataset.state!=="open") return;
+  if(document.activeElement && document.activeElement.id==="termIn") return;
+  const map = {ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
+  if(map[e.key]){ e.preventDefault(); setDir(map[e.key]); }
+});
 
 /* ================= CLOCK / LANG ================= */
 function tickClock(){
@@ -405,6 +663,8 @@ let bootSkipped = false;
 const sleep = ms=>new Promise(r=>setTimeout(r,ms));
 async function boot(){
   buildChrome(); renderBodies(); applyLang(); tickClock();
+  applyTheme(localStorage.getItem("oussamaos-theme") || "gold");
+  const fast = localStorage.getItem("oussamaos-booted")==="1";
   const log = $("#bootlog"), fill = $("#bootfill");
   for(let i=0;i<BOOTLINES.length;i++){
     if(bootSkipped) break;
@@ -412,13 +672,15 @@ async function boot(){
     const div = document.createElement("div"); div.className = cls; div.textContent = text;
     log.appendChild(div);
     fill.style.width = Math.round(((i+1)/BOOTLINES.length)*100) + "%";
-    await sleep(BOOTLINES[i][2]);
+    await sleep(fast ? 45 : BOOTLINES[i][2]);
   }
-  if(!bootSkipped){ $("#bootlogo").classList.add("show"); await sleep(750); }
+  if(!bootSkipped){ $("#bootlogo").classList.add("show"); await sleep(fast ? 220 : 750); }
+  localStorage.setItem("oussamaos-booted","1");
   $("#boot").classList.add("done");
   $("#desktop").classList.add("on");
   setTimeout(()=>openWin("about"), 450);
 }
+$("#rebootBtn").onclick = ()=>{ localStorage.removeItem("oussamaos-booted"); location.reload(); };
 $("#skipboot").onclick = ()=>{ bootSkipped = true; };
 boot();
 </script>
