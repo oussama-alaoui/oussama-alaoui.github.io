@@ -81,6 +81,10 @@
   .jobrow:last-child{border-bottom:none}
   .datechip{background:#1d1a08;border:1px solid rgba(212,175,55,.4);color:var(--gold2);border-radius:11px;padding:6px 8px;font-size:11px;font-weight:700;text-align:center;min-width:72px;height:fit-content;line-height:1.35}
   .jobrow b{font-size:14.5px;display:block}.jobrow span{font-size:13px;color:var(--muted);display:block;line-height:1.45}
+  .blist{list-style:none;margin-top:5px}
+  .blist li{position:relative;padding-left:17px;margin:4px 0;color:#c9c9cf;font-size:13.5px;line-height:1.5}
+  .blist li::before{content:"▸";position:absolute;left:0;color:var(--gold);font-weight:700}
+  #desktop[data-theme="light"] .blist li{color:#333}
   .setgroup{background:#17171b;border-radius:13px;margin-bottom:14px;overflow:hidden}
   .setgroup h5{padding:10px 13px 2px;color:var(--gold2);font-size:12px;letter-spacing:1.2px}
   .setrow{display:flex;align-items:center;gap:11px;padding:9px 13px;border-bottom:1px solid #222228;font-size:14px}
@@ -214,35 +218,59 @@
 const GH = "https://github.com/oussama-alaoui/";
 const PROJECTS = [
   {name:"Ariya — eSIM Travel & Giftcards", icon:"🌍", color:"#0b2a4a",
-   en:"The production app I build at Ariya-Mobile (Belgium): travel eSIMs for 165+ destinations and digital gift cards — live on the App Store (4.8★) and Google Play, with a B2B version and the ariya-mobile.eu website. React Native apps + NestJS APIs: eSIM provisioning, payments, push notifications, real-time data tracking.",
-   fr:"L'application de production que je construis chez Ariya-Mobile (Belgique) : eSIMs de voyage pour 165+ destinations et cartes cadeaux digitales — en ligne sur l'App Store (4,8★) et Google Play, avec une version B2B et le site ariya-mobile.eu. Applis React Native + APIs NestJS : provisioning eSIM, paiements, notifications push, suivi de data en temps réel.",
+   en:["Travel eSIMs for 165+ destinations, plus digital gift cards","Live on the App Store (4.8★) and Google Play — there is also a B2B version","React Native apps + NestJS APIs behind them","eSIM provisioning · payments · push notifications · real-time data tracking"],
+   fr:["eSIMs de voyage pour 165+ destinations, plus des cartes cadeaux digitales","En ligne sur l'App Store (4,8★) et Google Play — il existe aussi une version B2B","Applications React Native + APIs NestJS derrière","Provisioning eSIM · paiements · notifications push · suivi data en temps réel"],
    tags:["React Native","NestJS","eSIM","Production"], repo:null,
    web:"https://ariya-mobile.eu/", play:"https://play.google.com/store/apps/details?id=com.zict.ariya", ios:"https://apps.apple.com/be/app/ariya-esim-travel-giftcards/id1524782639"},
-  {name:"Bundle Builder", icon:"🧩", color:"#3b2f0b", en:"A modern TypeScript web app built with React 19, Vite and Tailwind CSS — my cleanest, best-documented project, with tests and linting set up.", fr:"Application web TypeScript moderne avec React 19, Vite et Tailwind CSS — mon projet le plus propre et le mieux documenté, avec tests et linting.", tags:["TypeScript","React","Vite","Tailwind"], repo:"bundle-builder"},
-  {name:"Store App", icon:"🛍️", color:"#12202b", en:"A React Native marketplace / e-commerce app with Firebase & Firestore, built and distributed with Expo EAS.", fr:"Application marketplace / e-commerce en React Native avec Firebase & Firestore, construite et distribuée avec Expo EAS.", tags:["React Native","Expo","Firebase","EAS"], repo:"store-app"},
-  {name:"FlickPix — Movies App", icon:"🎬", color:"#2b1215", en:"A movie discovery app built with Expo, React Navigation and Axios, powered by its own Node.js backend.", fr:"Application de découverte de films avec Expo, React Navigation et Axios, alimentée par son propre backend Node.js.", tags:["React Native","Expo","Axios"], repo:"movies_app"},
-  {name:"Movies Backend", icon:"🗄️", color:"#122b18", en:"The REST API behind FlickPix — a Node.js / Express backend serving movie data to the mobile app.", fr:"L'API REST derrière FlickPix — un backend Node.js / Express qui sert les données de films à l'application mobile.", tags:["Node.js","Express","REST API"], repo:"movies_backend"},
-  {name:"Focus Time", icon:"⏱️", color:"#1d1d33", en:"A productivity timer app built with Expo and React Native Paper to structure focused work sessions.", fr:"Application de minuteur de productivité avec Expo et React Native Paper pour structurer les sessions de concentration.", tags:["React Native","Expo"], repo:"Focus_time"},
-  {name:"MapMagnet", icon:"🗺️", color:"#0f2b26", en:"A live website for a local SEO service helping businesses rank on Google Maps & Google Business profiles.", fr:"Site web en ligne pour un service de SEO local aidant les entreprises à se classer sur Google Maps & Google Business.", tags:["Web","SEO","Live"], repo:"mapmagnet", demo:"https://oussama-alaoui.github.io/mapmagnet/"},
-  {name:"Minishell", icon:"🐚", color:"#26262c", en:"A Unix shell written from scratch in C — parsing, builtins, pipes and process execution. Built at 1337 Coding School.", fr:"Un shell Unix écrit from scratch en C — parsing, builtins, pipes et exécution de processus. Réalisé à l'école 1337.", tags:["C","Unix","1337"], repo:"minishell"},
-  {name:"Inception", icon:"🐳", color:"#0e2233", en:"A Docker infrastructure project: NGINX, WordPress and MariaDB orchestrated with Docker Compose. Built at 1337 Coding School.", fr:"Projet d'infrastructure Docker : NGINX, WordPress et MariaDB orchestrés avec Docker Compose. Réalisé à l'école 1337.", tags:["Docker","DevOps","1337"], repo:"inception"}
+  {name:"Bundle Builder", icon:"🧩", color:"#3b2f0b",
+   en:["Build custom product bundles in a clean web interface","React 19 + TypeScript + Vite + Tailwind CSS","My best-documented project: tests, linting, clean structure"],
+   fr:["Créez des packs produits sur mesure dans une interface web propre","React 19 + TypeScript + Vite + Tailwind CSS","Mon projet le mieux documenté : tests, linting, structure propre"],
+   tags:["TypeScript","React","Vite","Tailwind"], repo:"bundle-builder"},
+  {name:"Store App", icon:"🛍️", color:"#12202b",
+   en:["Marketplace / e-commerce app in React Native","Products, cart and orders with Firebase & Firestore","Built and distributed with Expo EAS"],
+   fr:["Application marketplace / e-commerce en React Native","Produits, panier et commandes avec Firebase & Firestore","Construite et distribuée avec Expo EAS"],
+   tags:["React Native","Expo","Firebase","EAS"], repo:"store-app"},
+  {name:"FlickPix — Movies App", icon:"🎬", color:"#2b1215",
+   en:["Browse and discover movies in an Expo app","React Navigation + Axios","Powered by my own Node.js backend (see below)"],
+   fr:["Parcourez et découvrez des films dans une appli Expo","React Navigation + Axios","Alimentée par mon propre backend Node.js (voir ci-dessous)"],
+   tags:["React Native","Expo","Axios"], repo:"movies_app"},
+  {name:"Movies Backend", icon:"🗄️", color:"#122b18",
+   en:["The REST API that serves movie data to FlickPix","Node.js + Express","Made to be consumed by a mobile client"],
+   fr:["L'API REST qui sert les données de films à FlickPix","Node.js + Express","Pensée pour être consommée par un client mobile"],
+   tags:["Node.js","Express","REST API"], repo:"movies_backend"},
+  {name:"Focus Time", icon:"⏱️", color:"#1d1d33",
+   en:["A focus timer app, Pomodoro style","Expo + React Native Paper","Helps structure deep-work sessions"],
+   fr:["Un minuteur de concentration, style Pomodoro","Expo + React Native Paper","Aide à structurer les sessions de travail profond"],
+   tags:["React Native","Expo"], repo:"Focus_time"},
+  {name:"MapMagnet", icon:"🗺️", color:"#0f2b26",
+   en:["Website for a local SEO service","Helps businesses rank on Google Maps & Google Business","The live demo below is the real site"],
+   fr:["Site web pour un service de SEO local","Aide les entreprises à se classer sur Google Maps & Google Business","La démo ci-dessous est le vrai site, en ligne"],
+   tags:["Web","SEO","Live"], repo:"mapmagnet", demo:"https://oussama-alaoui.github.io/mapmagnet/"},
+  {name:"Minishell", icon:"🐚", color:"#26262c",
+   en:["A Unix shell written from scratch in C","Parsing, builtins, pipes, redirections, processes","1337 Coding School project"],
+   fr:["Un shell Unix écrit from scratch en C","Parsing, builtins, pipes, redirections, processus","Projet de l'école 1337"],
+   tags:["C","Unix","1337"], repo:"minishell"},
+  {name:"Inception", icon:"🐳", color:"#0e2233",
+   en:["Docker infrastructure built from scratch","NGINX + WordPress + MariaDB, orchestrated with Docker Compose","1337 Coding School project"],
+   fr:["Infrastructure Docker construite from scratch","NGINX + WordPress + MariaDB, orchestrés avec Docker Compose","Projet de l'école 1337"],
+   tags:["Docker","DevOps","1337"], repo:"inception"}
 ];
 const FREELANCE = [
   {name:"Trading App — CloudLink", en:"Freelance mission: a React Native trading application — real-time market data screens for iOS & Android, delivered in production.", fr:"Mission freelance : une application de trading en React Native — écrans de données de marché en temps réel pour iOS & Android, livrée en production.", tags:["React Native","Freelance","iOS · Android"], repo:null}
 ];
 const JOBS = [
   {role_en:"Full Stack Engineer", role_fr:"Ingénieur Full-Stack", company:"Ariya-Mobile", when:"2025 — Present",
-   en:"Full-stack engineer on Ariya — a Belgian eSIM & gift-cards platform live on the App Store (4.8★) and Google Play: travel eSIM data plans for 165+ destinations, digital gift cards, call bundles and worldwide top-ups, plus the ariya-mobile.eu website and a B2B version. I build the React Native apps (iOS & Android) and the NestJS / TypeScript / PostgreSQL APIs behind them — eSIM provisioning, payments, push notifications — shipping features in an Agile team. Beyond the main product, we shipped 4+ internal projects for small companies, including a call-center platform handling 100,000+ calls a day across multiple centers: we provide the numbers, and admins manage everything — live call monitoring, per-agent reports, call recording, and an AI agent.",
-   fr:"Ingénieur full-stack sur Ariya — une plateforme belge d'eSIM & cartes cadeaux en ligne sur l'App Store (4,8★) et Google Play : forfaits data eSIM pour 165+ destinations, cartes cadeaux digitales, bundles d'appels et recharges mondiales, plus le site ariya-mobile.eu et une version B2B. Je construis les applications React Native (iOS & Android) et les APIs NestJS / TypeScript / PostgreSQL derrière — provisioning eSIM, paiements, notifications push — en livrant des fonctionnalités en équipe Agile. Au-delà du produit principal, nous avons livré plus de 4 projets internes pour de petites entreprises, dont une plateforme de centre d'appels gérant plus de 100 000 appels par jour sur plusieurs centres : nous fournissons les numéros, et les admins gèrent tout — supervision des appels en direct, rapports par agent, enregistrement des appels, et un agent IA."},
+   en:["Build the Ariya app with React Native (iOS & Android) — live on the App Store (4.8★) and Google Play","What it does: eSIM plans for 165+ destinations, gift cards, call bundles, worldwide top-ups","Design the APIs behind it: NestJS, TypeScript, PostgreSQL","Integrate eSIM provisioning, payments and push notifications","Also: the ariya-mobile.eu website and a B2B version of the platform","Shipped 4+ internal projects for small companies with the same team","One of them: a call-center platform, 100,000+ calls a day across many centers — we provide the numbers, admins get a full dashboard, per-agent reports, call recording and an AI agent"],
+   fr:["Développement de l'application Ariya en React Native (iOS & Android) — en ligne sur l'App Store (4,8★) et Google Play","Ce qu'elle fait : forfaits eSIM pour 165+ destinations, cartes cadeaux, bundles d'appels, recharges mondiales","Conception des APIs derrière : NestJS, TypeScript, PostgreSQL","Intégration du provisioning eSIM, des paiements et des notifications push","Aussi : le site ariya-mobile.eu et une version B2B de la plateforme","Plus de 4 projets internes livrés pour de petites entreprises avec la même équipe","Dont une plateforme de centre d'appels : +100 000 appels par jour sur plusieurs centres — nous fournissons les numéros, les admins ont un dashboard complet, des rapports par agent, l'enregistrement des appels et un agent IA"]},
   {role_en:"Full-stack Developer", role_fr:"Développeur Full-Stack", company:"Charradi-Service", when:"2024 — 2025",
-   en:"Built web and mobile applications with React, React Native and Next.js for the company's clients and products. Designed REST APIs and backend services with NestJS and PostgreSQL, and automated business tasks with Python scripts. Continuous work on performance optimisation, bug fixing and new feature delivery. Stack: Python · NestJS · PostgreSQL · React.js · React Native · Docker.",
-   fr:"Développement d'applications web et mobiles avec React, React Native et Next.js. Conception d'APIs REST et de services backend avec NestJS et PostgreSQL, et automatisation de tâches métier à l'aide de Python. Travail continu sur l'optimisation des performances, la correction de bugs et la livraison de nouvelles fonctionnalités. Stack : Python · NestJS · PostgreSQL · React.js · React Native · Docker."},
+   en:["Built web and mobile apps with React, React Native and Next.js","Designed REST APIs and backend services (NestJS, PostgreSQL)","Automated business tasks with Python scripts","Fixed bugs, improved performance, shipped new features"],
+   fr:["Développement d'applications web et mobiles (React, React Native, Next.js)","Conception d'APIs REST et de services backend (NestJS, PostgreSQL)","Automatisation de tâches métier avec des scripts Python","Corrections de bugs, optimisation des performances, nouvelles fonctionnalités"]},
   {role_en:"Mobile Developer (Freelance)", role_fr:"Développeur Mobile (Freelance)", company:"CloudLink", when:"2023",
-   en:"Freelance mission: developed new features for a mobile trading application in React Native. Integrated financial APIs and real-time market data, and worked on performance, security and user experience across iOS and Android. Collaborated with the product and backend teams to ship features all the way to production. Stack: React Native.",
-   fr:"Mission freelance : développement de nouvelles fonctionnalités pour une application mobile de trading en React Native. Intégration d'APIs financières et de données de marché en temps réel, avec un travail sur les performances, la sécurité et l'expérience utilisateur sur iOS et Android. Collaboration avec les équipes produit et backend pour livrer les fonctionnalités jusqu'en production. Stack : React Native."},
+   en:["Freelance mission: a mobile trading app in React Native","Built new features and screens for iOS & Android","Connected financial APIs with real-time market data","Worked on performance, security and the user experience","Shipped to production, together with the product and backend teams"],
+   fr:["Mission freelance : une application mobile de trading en React Native","Nouvelles fonctionnalités et écrans pour iOS & Android","Connexion d'APIs financières avec données de marché en temps réel","Travail sur les performances, la sécurité et l'expérience utilisateur","Livraison en production, avec les équipes produit et backend"]},
   {role_en:"Back End Developer (Internship)", role_fr:"Développeur Back-End (Stage)", company:"DIGIEYE", when:"2023",
-   en:"My first professional step: a back-end development internship in Casablanca, working with a technical team on server-side development — writing clean code, following team practices and delivering within a real production environment.",
-   fr:"Premier pas professionnel : stage en développement back-end à Casablanca, au sein d'une équipe technique — développement côté serveur, écriture de code propre, bonnes pratiques d'équipe et livraison dans un environnement de production réel."}
+   en:["Back-end development internship in Casablanca — my first professional experience","Server-side development, working inside a technical team","Learned production habits: clean code, team workflow, real deadlines"],
+   fr:["Stage en développement back-end à Casablanca — ma première expérience professionnelle","Développement côté serveur, au sein d'une équipe technique","Apprentissage des habitudes de production : code propre, travail en équipe, vrais délais"]}
 ];
 const SERVICES = [
   {name_en:"Mobile App Development", name_fr:"Développement d'applications mobiles", icon:"📱", en:"Cross-platform iOS & Android apps with React Native / Expo — from idea to published on the stores.", fr:"Applications iOS & Android cross-platform avec React Native / Expo — de l'idée à la publication sur les stores.", tags:["React Native","Expo","EAS"]},
@@ -270,6 +298,7 @@ const WINS = [
 const TXT = {
   about_bio:{en:"I build and publish iOS & Android apps with React Native, and solid backends with NestJS, PostgreSQL & TypeScript. Software engineering at 1337 Coding School (42 Network). Open to freelance projects and remote roles — all Morocco & international.", fr:"Je construis et publie des applications iOS & Android avec React Native, et des backends solides avec NestJS, PostgreSQL & TypeScript. Ingénierie logicielle à l'école 1337 (réseau 42). Ouvert aux projets freelance et aux postes remote — Maroc & international."},
   stat_years:{en:"Years experience",fr:"Ans d'expérience"}, stat_repos:{en:"GitHub repos",fr:"Dépôts GitHub"}, stat_roles:{en:"Companies & clients",fr:"Entreprises & clients"}, stat_stores:{en:"Stores published",fr:"Stores de publication"},
+  about_lines:{en:["I build mobile apps with React Native — and publish them on the App Store & Google Play.","Backends with NestJS, TypeScript and PostgreSQL.","Software engineering at 1337 Coding School (42 Network).","Open to freelance projects and remote roles — Morocco & international."], fr:["Je construis des applications mobiles en React Native — publiées sur l'App Store & Google Play.","Backends avec NestJS, TypeScript et PostgreSQL.","Ingénierie logicielle à l'école 1337 (réseau 42).","Ouvert aux projets freelance et aux postes remote — Maroc & international."]},
   view_projects:{en:"🧩 View Projects",fr:"🧩 Voir les projets"}, hire:{en:"💼 Hire Me",fr:"💼 Embauchez-moi"},
   get_started:{en:"Double-click an icon — or use the taskbar below — to explore. Everything lives on this one desktop.", fr:"Double-cliquez sur une icône — ou utilisez la barre des tâches — pour explorer. Tout vit sur ce seul bureau."},
   open_github:{en:"Open on GitHub ↗",fr:"Ouvrir sur GitHub ↗"}, try_demo:{en:"Try the live demo ↗",fr:"Essayer la démo live ↗"},
@@ -389,7 +418,7 @@ function renderBodies(){
       <div style="flex:1;min-width:230px">
         <h3 style="font-size:21px">Oussama Alaoui Chrifi</h3>
         <p style="color:var(--gold2);font-weight:600">${lang==='fr'?"Développeur Full-Stack & Mobile":"Full-Stack & Mobile Developer"} · Meknès, Morocco</p>
-        <p style="color:#c9c9cf;margin-top:7px;line-height:1.55">${TXT.about_bio[lang]}</p>
+        <ul class="blist">${TXT.about_lines[lang].map(li=>`<li>${li}</li>`).join("")}</ul>
       </div>
     </div>
     <div style="margin-top:12px">
@@ -413,7 +442,7 @@ function renderBodies(){
   const p = PROJECTS[selProj];
   $("#projDetail").innerHTML = `<h3>${p.icon} ${p.name}</h3>
     ${visualHTML(p)}
-    <p>${lang==='fr'?p.fr:p.en}</p>
+    <ul class="blist">${(lang==='fr'?p.fr:p.en).map(li=>`<li>${li}</li>`).join("")}</ul>
     <div style="margin:11px 0">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join("")}</div>
     ${p.repo?`<a class="bigbtn ghostb" href="${GH}${p.repo}" target="_blank" rel="noopener">${TXT.open_github[lang]}</a>`:""}
     ${p.demo?`<a class="bigbtn" href="${p.demo}" target="_blank" rel="noopener">${TXT.try_demo[lang]}</a>`:""}
@@ -428,7 +457,7 @@ function renderBodies(){
   $("#body-skills").innerHTML = SKILLGROUPS.map(g=>`<div class="setgroup"><h5>${(lang==='fr'&&g.title_fr)?g.title_fr:g.title}</h5>${g.items.map(([n,d])=>`<div class="setrow">${n}<span class="dots">${d}</span></div>`).join("")}</div>`).join("") +
     `<p style="color:var(--muted);font-size:12.5px;text-align:center">1337 Coding School (42 Network)</p>`;
   /* jobs */
-  $("#body-jobs").innerHTML = JOBS.map(j=>`<div class="jobrow"><div class="datechip">${j.when.replace(" — ","<br>—<br>")}</div><div><b>${lang==='fr'?j.role_fr:j.role_en} · ${j.company}</b><span>${lang==='fr'?j.fr:j.en}</span></div></div>`).join("");
+  $("#body-jobs").innerHTML = JOBS.map(j=>`<div class="jobrow"><div class="datechip">${j.when.replace(" — ","<br>—<br>")}</div><div><b>${lang==='fr'?j.role_fr:j.role_en} · ${j.company}</b><ul class="blist">${(lang==='fr'?j.fr:j.en).map(li=>`<li>${li}</li>`).join("")}</ul></div></div>`).join("");
   /* contact */
   $("#body-contact").innerHTML = SERVICES.map(s=>`<div class="svccard"><h4>${s.icon} ${lang==='fr'?s.name_fr:s.name_en}</h4><p>${lang==='fr'?s.fr:s.en}</p><div>${s.tags.map(t=>`<span class="ptag">${t}</span>`).join("")}</div></div>`).join("") +
     `<h4 style="margin:14px 0 8px">${TXT.contact_h[lang]}</h4>
@@ -489,7 +518,7 @@ function cvHTML(){
     <p><b>${role("Full-Stack & Mobile Developer","Développeur Full-Stack & Mobile")}</b> · Meknès, Maroc<br>
     github.com/oussama-alaoui · linkedin.com/in/oussama-alaoui-chrifi · oussama-alaoui.github.io</p>
     <h3>${role("EXPERIENCE","EXPÉRIENCE")}</h3>
-    ${JOBS.map(j=>`<div class="cvr"><b>${role(j.role_en,j.role_fr)} — ${j.company}</b><span class="cwd">${j.when}</span></div><p>${role(j.en,j.fr)}</p>`).join("")}
+    ${JOBS.map(j=>`<div class="cvr"><b>${role(j.role_en,j.role_fr)} — ${j.company}</b><span class="cwd">${j.when}</span></div><ul>${(fr?j.fr:j.en).map(li=>`<li>${li}</li>`).join("")}</ul>`).join("")}
     <h3>${role("SKILLS","COMPÉTENCES")}</h3>
     <p><b>Mobile:</b> React Native, Expo (EAS Build/Submit, OTA), App Store & Google Play<br>
     <b>Frontend:</b> React.js, Next.js, TypeScript, JavaScript<br>
@@ -552,7 +581,7 @@ function runCommand(c){
   if(c==="whoami") return fr ? "Oussama Alaoui Chrifi — Développeur Full-Stack & Mobile, Meknès 🇲🇦. Je publie des applis iOS & Android." : "Oussama Alaoui Chrifi — Full-Stack & Mobile Developer, Meknès 🇲🇦. I ship iOS & Android apps.";
   if(c==="skills") return "React Native · Expo · React/Next.js · NestJS · TypeScript · PostgreSQL · Prisma · Docker · C/C++";
   if(c==="projects") return PROJECTS.map(p=>"• "+p.name).join("\n") + (fr ? "\n→ tapez 'open projects' pour les voir" : "\n→ type 'open projects' to browse them");
-  if(c==="experience") return JOBS.map(j=>`• ${(fr?j.role_fr:j.role_en)} — ${j.company} (${j.when})`).join("\n");
+  if(c==="experience") return JOBS.map(j=>`• ${(fr?j.role_fr:j.role_en)} — ${j.company} (${j.when})\n   – ${(fr?j.fr:j.en)[0]}`).join("\n");
   if(c==="contact" || c==="hire"){ setTimeout(()=>openWin("contact"), 350); return fr ? "Ouverture de la fenêtre Embauchez-moi…" : "Opening the Hire Me window…"; }
   if(c==="clear"){ setTimeout(()=>{ document.getElementById("termOut").innerHTML=""; }, 50); return ""; }
   if(c==="date") return new Date().toString();
