@@ -56,6 +56,12 @@
   .dicon{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;border-radius:12px;cursor:pointer;background:none;border:1px solid transparent;color:#fff;width:92px}
   .dicon:hover,.dicon:focus{background:rgba(212,175,55,.10);border-color:rgba(212,175,55,.35)}
   .dicon .ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .dicon .ic svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+  .taskBtn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+  .pic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mockphone svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .menubar svg.ic{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+  .spotitem svg{width:17px;height:17px;stroke:#f5f5f4;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .dicon span{font-size:12px;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.9);line-height:1.25}
   /* ============ WINDOWS ============ */
   .window{position:absolute;width:min(680px,94vw);background:rgba(18,18,21,.97);border:1px solid #33333a;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 130px)}
@@ -275,8 +281,8 @@
       <span class="avail hideS"><i class="pulse-dot"></i><span data-i18n="avail">Available for work</span></span>
       <span class="hideS" style="color:#8a8a92">Meknès, Morocco</span>
       <button class="mitem" id="rebootBtn" title="Replay the boot animation">↻ <span data-i18n="m_reboot">Reboot</span></button>
-      <button class="mitem" id="spotBtn" title="Search (Ctrl+K)">🔍</button>
-      <span id="bellWrap"><button id="bellBtn" title="Notifications">🔔<span id="bellBadge">0</span></button><span id="bellPanel"></span></span>
+      <button class="mitem" id="spotBtn" title="Search (Ctrl+K)"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button>
+      <span id="bellWrap"><button id="bellBtn" title="Notifications"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span id="bellBadge">0</span></button><span id="bellPanel"></span></span>
       <button id="langBtn">FR</button>
       <span id="clock">--:--</span>
     </span>
@@ -322,40 +328,40 @@
 /* ================= DATA — add freelance projects here ================= */
 const GH = "https://github.com/oussama-alaoui/";
 const PROJECTS = [
-  {name:"Ariya — eSIM Travel & Giftcards", icon:"🌍", color:"#0b2a4a",
+  {name:"Ariya — eSIM Travel & Giftcards", icon:IC.globe, color:"#0b2a4a",
    en:["Travel eSIMs for 165+ destinations, plus digital gift cards","Live on the App Store (4.8★) and Google Play — there is also a B2B version","React Native apps + NestJS APIs behind them","eSIM provisioning · payments · push notifications · real-time data tracking"],
    fr:["eSIMs de voyage pour 165+ destinations, plus des cartes cadeaux digitales","En ligne sur l'App Store (4,8★) et Google Play — il existe aussi une version B2B","Applications React Native + APIs NestJS derrière","Provisioning eSIM · paiements · notifications push · suivi data en temps réel"],
    tags:["React Native","NestJS","eSIM","Production"], repo:null,
    web:"https://ariya-mobile.eu/", play:"https://play.google.com/store/apps/details?id=com.zict.ariya", ios:"https://apps.apple.com/be/app/ariya-esim-travel-giftcards/id1524782639"},
-  {name:"Bundle Builder", icon:"🧩", color:"#3b2f0b",
+  {name:"Bundle Builder", icon:IC.box, color:"#3b2f0b",
    en:["Build custom product bundles in a clean web interface","React 19 + TypeScript + Vite + Tailwind CSS","My best-documented project: tests, linting, clean structure"],
    fr:["Créez des packs produits sur mesure dans une interface web propre","React 19 + TypeScript + Vite + Tailwind CSS","Mon projet le mieux documenté : tests, linting, structure propre"],
    tags:["TypeScript","React","Vite","Tailwind"], repo:"bundle-builder"},
-  {name:"Store App", icon:"🛍️", color:"#12202b",
+  {name:"Store App", icon:IC.bag, color:"#12202b",
    en:["Marketplace / e-commerce app in React Native","Products, cart and orders with Firebase & Firestore","Built and distributed with Expo EAS"],
    fr:["Application marketplace / e-commerce en React Native","Produits, panier et commandes avec Firebase & Firestore","Construite et distribuée avec Expo EAS"],
    tags:["React Native","Expo","Firebase","EAS"], repo:"store-app"},
-  {name:"FlickPix — Movies App", icon:"🎬", color:"#2b1215",
+  {name:"FlickPix — Movies App", icon:IC.film, color:"#2b1215",
    en:["Browse and discover movies in an Expo app","React Navigation + Axios","Powered by my own Node.js backend (see below)"],
    fr:["Parcourez et découvrez des films dans une appli Expo","React Navigation + Axios","Alimentée par mon propre backend Node.js (voir ci-dessous)"],
    tags:["React Native","Expo","Axios"], repo:"movies_app"},
-  {name:"Movies Backend", icon:"🗄️", color:"#122b18",
+  {name:"Movies Backend", icon:IC.db, color:"#122b18",
    en:["The REST API that serves movie data to FlickPix","Node.js + Express","Made to be consumed by a mobile client"],
    fr:["L'API REST qui sert les données de films à FlickPix","Node.js + Express","Pensée pour être consommée par un client mobile"],
    tags:["Node.js","Express","REST API"], repo:"movies_backend"},
-  {name:"Focus Time", icon:"⏱️", color:"#1d1d33",
+  {name:"Focus Time", icon:IC.clock, color:"#1d1d33",
    en:["A focus timer app, Pomodoro style","Expo + React Native Paper","Helps structure deep-work sessions"],
    fr:["Un minuteur de concentration, style Pomodoro","Expo + React Native Paper","Aide à structurer les sessions de travail profond"],
    tags:["React Native","Expo"], repo:"Focus_time"},
-  {name:"MapMagnet", icon:"🗺️", color:"#0f2b26",
+  {name:"MapMagnet", icon:IC.pin, color:"#0f2b26",
    en:["Website for a local SEO service","Helps businesses rank on Google Maps & Google Business","The live demo below is the real site"],
    fr:["Site web pour un service de SEO local","Aide les entreprises à se classer sur Google Maps & Google Business","La démo ci-dessous est le vrai site, en ligne"],
    tags:["Web","SEO","Live"], repo:"mapmagnet", demo:"https://oussama-alaoui.github.io/mapmagnet/"},
-  {name:"Minishell", icon:"🐚", color:"#26262c",
+  {name:"Minishell", icon:IC.term, color:"#26262c",
    en:["A Unix shell written from scratch in C","Parsing, builtins, pipes, redirections, processes","1337 Coding School project"],
    fr:["Un shell Unix écrit from scratch en C","Parsing, builtins, pipes, redirections, processus","Projet de l'école 1337"],
    tags:["C","Unix","1337"], repo:"minishell"},
-  {name:"Inception", icon:"🐳", color:"#0e2233",
+  {name:"Inception", icon:IC.layers, color:"#0e2233",
    en:["Docker infrastructure built from scratch","NGINX + WordPress + MariaDB, orchestrated with Docker Compose","1337 Coding School project"],
    fr:["Infrastructure Docker construite from scratch","NGINX + WordPress + MariaDB, orchestrés avec Docker Compose","Projet de l'école 1337"],
    tags:["Docker","DevOps","1337"], repo:"inception"}
@@ -388,19 +394,41 @@ const SKILLGROUPS = [
   {title:"Backend", items:[["NestJS / Node.js","●●●●●"],["PostgreSQL / Prisma","●●●●○"],["REST APIs","●●●●●"]]},
   {title_en:"Tools & Systems", title_fr:"Outils & Systèmes", items:[["Docker","●●●●○"],["Git","●●●●●"],["C / C++","●●●●○"]]}
 ];
+const IC = {
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
+  folder:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg>',
+  code:'<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  brief:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+  mail:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>',
+  file:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  git:'<svg viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>',
+  image:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+  contrast:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>',
+  pad:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r="0.7" fill="currentColor" stroke="none"/><circle cx="18.2" cy="14" r="0.7" fill="currentColor" stroke="none"/></svg>',
+  term:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 9 10 12 6 15"/><line x1="12" y1="15" x2="18" y2="15"/></svg>',
+  globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  box:'<svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><polyline points="3 8 12 13 21 8"/><line x1="12" y1="13" x2="12" y2="21"/></svg>',
+  bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 11V6a3 3 0 0 1 6 0v5"/></svg>',
+  film:'<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="8" x2="7" y2="8"/><line x1="2" y1="16" x2="7" y2="16"/><line x1="17" y1="8" x2="22" y2="8"/><line x1="17" y1="16" x2="22" y2="16"/></svg>',
+  db:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  layers:'<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+};
 const WINS = [
-  {id:"about", icon:"👤", bg:"linear-gradient(145deg,#d4af37,#8a6d1f)", title:{en:"About Me — welcome.txt", fr:"À propos — bienvenue.txt"}, label:{en:"About Me", fr:"À propos"}, pos:{x:180,y:92}, w:600},
-  {id:"projects", icon:"🧩", bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"Projects — 9 apps & tools", fr:"Projets — 9 applis & outils"}, label:{en:"Projects", fr:"Projets"}, pos:{x:56,y:60}, w:730},
-  {id:"freelance", icon:"💬", bg:"linear-gradient(145deg,#3ddc5f,#1d9e3f)", title:{en:"Freelance — Messages", fr:"Freelance — Messages"}, label:{en:"Freelance", fr:"Freelance"}, pos:{x:400,y:56}, w:440},
-  {id:"skills", icon:"⚙️", bg:"linear-gradient(145deg,#5a5a63,#2c2c31)", title:{en:"Skills — System Settings", fr:"Compétences — Réglages système"}, label:{en:"Skills", fr:"Compétences"}, pos:{x:300,y:118}, w:520},
-  {id:"jobs", icon:"📅", bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Experience — Career Log", fr:"Expérience — Journal de carrière"}, label:{en:"Experience", fr:"Expérience"}, pos:{x:230,y:78}, w:610},
-  {id:"contact", icon:"💼", bg:"linear-gradient(145deg,#0a66c2,#084e96)", title:{en:"Hire Me — Services & Contact", fr:"Embauchez-moi — Services & Contact"}, label:{en:"Hire Me", fr:"Embauchez-moi"}, pos:{x:290,y:104}, w:550},
-  {id:"cv", icon:"📄", bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Resume — CV.pdf", fr:"CV — CV.pdf"}, label:{en:"My CV", fr:"Mon CV"}, pos:{x:150,y:70}, w:640},
-  {id:"github", icon:"🐙", bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"GitHub — Live Repositories", fr:"GitHub — Dépôts en direct"}, label:{en:"GitHub Live", fr:"GitHub Live"}, pos:{x:120,y:84}, w:660},
-  {id:"photos", icon:"🖼️", bg:"linear-gradient(145deg,#ff9f43,#c75b12)", title:{en:"Photos — Real Work", fr:"Photos — Travail réel"}, label:{en:"Photos", fr:"Photos"}, pos:{x:210,y:100}, w:600},
-  {id:"terminal", icon:"⌨️", bg:"linear-gradient(145deg,#1d2b1a,#0c120a)", title:{en:"Terminal — oussama@os", fr:"Terminal — oussama@os"}, label:{en:"Terminal", fr:"Terminal"}, pos:{x:330,y:130}, w:560},
-  {id:"settings", icon:"🎨", bg:"linear-gradient(145deg,#7b2ff7,#4a12a8)", title:{en:"Settings — Themes", fr:"Réglages — Thèmes"}, label:{en:"Themes", fr:"Thèmes"}, pos:{x:420,y:150}, w:430},
-  {id:"game", icon:"🐍", bg:"linear-gradient(145deg,#3ddc5f,#157347)", title:{en:"Games — Snake", fr:"Jeux — Snake"}, label:{en:"Snake Game", fr:"Jeu Snake"}, pos:{x:460,y:90}, w:400}
+  {id:"about", icon:IC.user, bg:"linear-gradient(145deg,#d4af37,#8a6d1f)", title:{en:"About Me — welcome.txt", fr:"À propos — bienvenue.txt"}, label:{en:"About Me", fr:"À propos"}, pos:{x:180,y:92}, w:600},
+  {id:"projects", icon:IC.folder, bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"Projects — 9 apps & tools", fr:"Projets — 9 applis & outils"}, label:{en:"Projects", fr:"Projets"}, pos:{x:56,y:60}, w:730},
+  {id:"freelance", icon:IC.chat, bg:"linear-gradient(145deg,#3ddc5f,#1d9e3f)", title:{en:"Freelance — Messages", fr:"Freelance — Messages"}, label:{en:"Freelance", fr:"Freelance"}, pos:{x:400,y:56}, w:440},
+  {id:"skills", icon:IC.code, bg:"linear-gradient(145deg,#5a5a63,#2c2c31)", title:{en:"Skills — System Settings", fr:"Compétences — Réglages système"}, label:{en:"Skills", fr:"Compétences"}, pos:{x:300,y:118}, w:520},
+  {id:"jobs", icon:IC.brief, bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Experience — Career Log", fr:"Expérience — Journal de carrière"}, label:{en:"Experience", fr:"Expérience"}, pos:{x:230,y:78}, w:610},
+  {id:"contact", icon:IC.mail, bg:"linear-gradient(145deg,#0a66c2,#084e96)", title:{en:"Hire Me — Services & Contact", fr:"Embauchez-moi — Services & Contact"}, label:{en:"Hire Me", fr:"Embauchez-moi"}, pos:{x:290,y:104}, w:550},
+  {id:"cv", icon:IC.file, bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Resume — CV.pdf", fr:"CV — CV.pdf"}, label:{en:"My CV", fr:"Mon CV"}, pos:{x:150,y:70}, w:640},
+  {id:"github", icon:IC.git, bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"GitHub — Live Repositories", fr:"GitHub — Dépôts en direct"}, label:{en:"GitHub Live", fr:"GitHub Live"}, pos:{x:120,y:84}, w:660},
+  {id:"photos", icon:IC.image, bg:"linear-gradient(145deg,#ff9f43,#c75b12)", title:{en:"Photos — Real Work", fr:"Photos — Travail réel"}, label:{en:"Photos", fr:"Photos"}, pos:{x:210,y:100}, w:600},
+  {id:"terminal", icon:IC.term, bg:"linear-gradient(145deg,#1d2b1a,#0c120a)", title:{en:"Terminal — oussama@os", fr:"Terminal — oussama@os"}, label:{en:"Terminal", fr:"Terminal"}, pos:{x:330,y:130}, w:560},
+  {id:"settings", icon:IC.contrast, bg:"linear-gradient(145deg,#7b2ff7,#4a12a8)", title:{en:"Settings — Themes", fr:"Réglages — Thèmes"}, label:{en:"Themes", fr:"Thèmes"}, pos:{x:420,y:150}, w:430},
+  {id:"game", icon:IC.pad, bg:"linear-gradient(145deg,#3ddc5f,#157347)", title:{en:"Games — Snake", fr:"Jeux — Snake"}, label:{en:"Snake Game", fr:"Jeu Snake"}, pos:{x:460,y:90}, w:400}
 ];
 const TXT = {
   about_bio:{en:"I build and publish iOS & Android apps with React Native, and solid backends with NestJS, PostgreSQL & TypeScript. Software engineering at 1337 Coding School (42 Network). Open to freelance projects and remote roles — all Morocco & international.", fr:"Je construis et publie des applications iOS & Android avec React Native, et des backends solides avec NestJS, PostgreSQL & TypeScript. Ingénierie logicielle à l'école 1337 (réseau 42). Ouvert aux projets freelance et aux postes remote — Maroc & international."},
