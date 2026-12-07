@@ -352,7 +352,8 @@ const IC = {
   db:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>',
   clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
   pin:'<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-  layers:'<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+  layers:'<svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  phone:'<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
 };
 const PROJECTS = [
   {name:"Ariya — eSIM Travel & Giftcards", icon:IC.globe, color:"#0b2a4a",
@@ -360,6 +361,10 @@ const PROJECTS = [
    fr:["eSIMs de voyage pour 165+ destinations, plus des cartes cadeaux digitales","En ligne sur l'App Store (4,8★) et Google Play — il existe aussi une version B2B","Applications React Native + APIs NestJS derrière","Provisioning eSIM · paiements · notifications push · suivi data en temps réel"],
    tags:["React Native","NestJS","eSIM","Production"], repo:null,
    web:"https://ariya-mobile.eu/", play:"https://play.google.com/store/apps/details?id=com.zict.ariya", ios:"https://apps.apple.com/be/app/ariya-esim-travel-giftcards/id1524782639"},
+  {name:"Call-Center Platform", icon:IC.phone, color:"#2b1215",
+   en:["Call-center platform handling 100,000+ calls a day across many centers","We provide the phone numbers — admins manage everything from one dashboard","Live call monitoring, per-agent reports, call recording","An AI agent handles calls too"],
+   fr:["Plateforme de centre d'appels : +100 000 appels par jour sur plusieurs centres","Nous fournissons les numéros — les admins gèrent tout depuis un seul dashboard","Écoute des appels en direct, rapports par agent et enregistrement des appels","Agent IA qui répond et route les appels"],
+   tags:["Production","Dashboard","AI Agent"], repo:null},
   {name:"Bundle Builder", icon:IC.box, color:"#3b2f0b",
    en:["Build custom product bundles in a clean web interface","React 19 + TypeScript + Vite + Tailwind CSS","My best-documented project: tests, linting, clean structure"],
    fr:["Créez des packs produits sur mesure dans une interface web propre","React 19 + TypeScript + Vite + Tailwind CSS","Mon projet le mieux documenté : tests, linting, structure propre"],
@@ -423,7 +428,7 @@ const SKILLGROUPS = [
 ];
 const WINS = [
   {id:"about", icon:IC.user, bg:"linear-gradient(145deg,#d4af37,#8a6d1f)", title:{en:"About Me — welcome.txt", fr:"À propos — bienvenue.txt"}, label:{en:"About Me", fr:"À propos"}, pos:{x:180,y:92}, w:600},
-  {id:"projects", icon:IC.folder, bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"Projects — 9 apps & tools", fr:"Projets — 9 applis & outils"}, label:{en:"Projects", fr:"Projets"}, pos:{x:56,y:60}, w:730},
+  {id:"projects", icon:IC.folder, bg:"linear-gradient(145deg,#3a3f46,#17191c)", title:{en:"Projects — 10 apps & tools", fr:"Projets — 10 applis & outils"}, label:{en:"Projects", fr:"Projets"}, pos:{x:56,y:60}, w:730},
   {id:"freelance", icon:IC.chat, bg:"linear-gradient(145deg,#3ddc5f,#1d9e3f)", title:{en:"Freelance — Messages", fr:"Freelance — Messages"}, label:{en:"Freelance", fr:"Freelance"}, pos:{x:400,y:56}, w:440},
   {id:"skills", icon:IC.code, bg:"linear-gradient(145deg,#5a5a63,#2c2c31)", title:{en:"Skills — System Settings", fr:"Compétences — Réglages système"}, label:{en:"Skills", fr:"Compétences"}, pos:{x:300,y:118}, w:520},
   {id:"jobs", icon:IC.brief, bg:"linear-gradient(145deg,#f5f5f4,#b9b9bf)", title:{en:"Experience — Career Log", fr:"Expérience — Journal de carrière"}, label:{en:"Experience", fr:"Expérience"}, pos:{x:230,y:78}, w:610},
